@@ -1,16 +1,36 @@
 ---
 title: Quina musical 2026
-description: Per Nadal, torna la quina musical dels Barrakudes! 🎄🎶
+description: Tornem amb la 3a edició de la QUINA QUINA! 🎄✨
 startDate: 2026-12-27 18:00
 endDate: 2026-12-27 23:00
-publicationDate: 2026-07-06 03:00
+publicationDate: 2026-11-21 21:33
 location: esteva-i-cruanas
+image: /events/2026-quina-musical.jpg
+igPostId: 'DgBGKoARXz8'
 schedule:
   details:
     - A les 18:00.
     - Fins les 23:00.
 ---
 
-Un any més, per les festes de Nadal tornarà la nostra quina musical: cartrons, nadales, hits i molts premis. 🎄🎶
+Ja s'acosta el Nadal i això vol dir que tornem amb la nostra Quina Quina! 🎄✨
 
-Apunteu-vos-ho: diumenge 27 de desembre a les 18:00 a la Plaça Lluís Esteva i Cruañas. Us hi esperem! 🎁✨
+Un any més, tenim moltes ganes de compartir una tarda amb totes vosaltres, i aquest cop tornem amb la 3a edició, que esperem que us faci tanta il·lusió com a nosaltressss! ❤️
+
+- 📅 Diumenge 27 de desembre
+- 🕕 A les 18:00h
+- 📍 Plaça Esteva i Cruañas, Begur
+
+No hi podeu faltaaaar, que tenim moltes cosetes preparades i moltes ganes! 🥳
+
+Aviat us anirem explicant més cosetes, ensenyant-vos premis i els col·laboradors i col·laboradores, que com cada any estem super ben acompanyadesss 👀
+
+Us hi esperemmmm!! 🎁✨
+
+## App
+
+L'aplicació que hem creat per a la quinemusical està disponible a GitHub i és de codi lliure.
+
+Codi font: <https://github.com/barrakudesbegur/quina-musical>
+
+Aplicació: <https://quina.barrakudesbegur.org>
