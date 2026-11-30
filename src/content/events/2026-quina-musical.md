@@ -2,7 +2,7 @@
 title: Quina musical 2026
 description: Tornem amb la 3a edició de la QUINA QUINA! 🎄✨
 startDate: 2026-12-27 18:00
-endDate: 2026-12-27 23:00
+endDate: 2026-12-27 22:00
 publicationDate: 2026-11-21 21:33
 location: esteva-i-cruanas
 image: /events/2026-quina-musical.jpg
@@ -10,7 +10,8 @@ igPostId: 'DgBGKoARXz8'
 schedule:
   details:
     - A les 18:00.
-    - Fins les 23:00.
+    - Fins les 22:00.
+  note: Està previst acabar a les 22:00, però pot allargar-se una mica.
 ---
 
 Ja s'acosta el Nadal i això vol dir que tornem amb la nostra Quina Quina! 🎄✨
