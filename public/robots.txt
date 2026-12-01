@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# White logos with transparency show up blank on Google Images' white
+# background, so keep them out of image results.
+User-agent: Googlebot-Image
+Disallow: /logo-transparent-blanc.svg
+Disallow: /marca/barrakudes-begur-logo-transparent-blanc.
+Disallow: /marca/barrakudes-begur-logo-invertit-blanc.
+
+Sitemap: https://barrakudesbegur.org/sitemap-index.xml
