@@ -2,16 +2,18 @@
 import { Icon } from 'astro-icon/components'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import LogoIcon from '../components/LogoIcon.astro'
+import LogoStyleIcon from '../components/LogoStyleIcon.astro'
 import { SITE_TITLE } from '../consts'
 import { BRAND_KIT_URL, buildBrandKit } from '../lib/brand-kit'
 
 // Files live in /public/marca as barrakudes-begur-logo-<style>-<color>.{svg,png}.
 const logoFile = (id: string) => `/marca/barrakudes-begur-logo-${id}`
 
+// The three differ only in their background.
 const mainLogos = [
-  { id: 'cercle-taronja', name: 'Cercle taronja', recommended: true },
-  { id: 'amb-fons-taronja', name: 'Amb fons taronja' },
-  { id: 'transparent-taronja', name: 'Transparent taronja' },
+  { id: 'cercle-taronja', name: 'Rodó', recommended: true },
+  { id: 'amb-fons-taronja', name: 'Quadrat' },
+  { id: 'transparent-taronja', name: 'Transparent' },
 ]
 
 // Every style comes in every color; the picker builds the file name.
@@ -50,8 +52,14 @@ const downloadBar =
   'grid grid-cols-2 divide-x divide-slate-200 border-t border-slate-200'
 const downloadBarButton =
   'flex items-center justify-center gap-1 py-2.5 text-xs font-medium text-slate-700 transition hover:bg-orange-50 hover:text-orange-700 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-orange-500 sm:gap-1.5 sm:text-sm motion-reduce:transition-none'
-const pickerPill =
-  'inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white py-1 pr-3 pl-1 text-sm text-slate-700 ring-1 ring-slate-200 transition hover:bg-slate-50 has-checked:bg-orange-100 has-checked:text-orange-900 has-checked:ring-2 has-checked:ring-orange-500 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-orange-500 motion-reduce:transition-none'
+// Picker: each choice is a row in a track; the checked one lifts.
+const pickerLegend =
+  'mb-1.5 text-[11px] font-semibold tracking-wider text-slate-500 uppercase'
+const pickerTrack = 'flex flex-col gap-0.5 rounded-xl bg-slate-200/70 p-0.5'
+const pickerRow =
+  'flex cursor-pointer items-center gap-2.5 rounded-[10px] px-1.5 py-1 text-sm font-medium text-slate-600 transition duration-200 hover:bg-white/60 hover:text-slate-900 has-checked:bg-white has-checked:text-orange-700 has-checked:shadow-sm has-checked:ring-2 has-checked:ring-orange-500 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-orange-500 motion-reduce:transition-none'
+const pickerDownload =
+  'inline-flex min-h-9 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold shadow-md transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 motion-reduce:transition-none'
 ---
 
 <BaseLayout
@@ -114,6 +122,9 @@ const pickerPill =
               fetchpriority={index === 0 ? 'high' : undefined}
               class="checker block aspect-square w-full rounded-t-lg object-contain p-3 sm:p-6"
             />
+            <h3 class="font-title border-t border-slate-200 py-2 text-center text-base leading-none tracking-wide text-slate-800 uppercase sm:py-3 sm:text-2xl">
+              {logo.name}
+            </h3>
             <footer class={downloadBar}>
               {['svg', 'png'].map((ext, i) => (
                 <a
@@ -140,11 +151,69 @@ const pickerPill =
     </div>
 
     <h2 class={sectionTitle}>Altres versions</h2>
-    <article class={card}>
-      <div class="sm:flex">
+    <div class="grid gap-3 sm:grid-cols-[13rem_1fr] sm:gap-4">
+      <form
+        id="logo-picker"
+        data-light={JSON.stringify(lightLogos)}
+        class="grid grid-cols-2 gap-3 sm:grid-cols-1"
+      >
+        <fieldset>
+          <legend class={pickerLegend}>Estil</legend>
+          <div class={pickerTrack}>
+            {
+              styles.map((style, i) => (
+                <label class={pickerRow}>
+                  <input
+                    type="radio"
+                    name="style"
+                    value={style.id}
+                    data-name={style.name}
+                    checked={i === 0}
+                    class="sr-only"
+                  />
+                  <LogoStyleIcon logoStyle={style.id} />
+                  {style.name}
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend class={pickerLegend}>Color</legend>
+          <div class={pickerTrack}>
+            {
+              colors.map((color, i) => (
+                <label class={pickerRow}>
+                  <input
+                    type="radio"
+                    name="color"
+                    value={color.id}
+                    data-name={color.name}
+                    checked={i === 0}
+                    class="sr-only"
+                  />
+                  {styles.map((style, j) => (
+                    <LogoIcon
+                      logoStyle={style.id}
+                      logoColor={color.id}
+                      data-for-style={style.id}
+                      hidden={j !== 0}
+                    />
+                  ))}
+                  {color.name}
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+      </form>
+
+      <div
+        class="relative overflow-hidden rounded-xl bg-white ring-1 ring-slate-200"
+      >
         <div
           id="logo-picker-preview"
-          class="relative aspect-4/3 w-full shrink-0 sm:aspect-square sm:w-72"
+          class="relative h-56 w-full sm:absolute sm:inset-0 sm:h-auto"
         >
           <img
             src={`${logoFile(pickerDefault)}.svg`}
@@ -152,93 +221,48 @@ const pickerPill =
             width="1024"
             height="1024"
             loading="lazy"
-            class="checker absolute inset-0 size-full object-contain p-6"
+            class="checker absolute inset-0 size-full object-contain p-4"
           />
         </div>
-        <form
-          id="logo-picker"
-          data-light={JSON.stringify(lightLogos)}
-          class="flex flex-col gap-5 p-4 sm:p-6"
+        <div
+          class="z-2 flex items-center justify-between gap-2 p-2.5 sm:absolute sm:inset-x-0 sm:bottom-0 sm:p-3"
         >
-          <fieldset>
-            <legend class="mb-2 text-sm font-medium">Estil</legend>
-            <div class="flex flex-wrap gap-1.5">
-              {
-                styles.map((style, i) => (
-                  <label class={pickerPill}>
-                    <input
-                      type="radio"
-                      name="style"
-                      value={style.id}
-                      data-name={style.name}
-                      checked={i === 0}
-                      class="sr-only"
-                    />
-                    {colors.map((color, j) => (
-                      <LogoIcon
-                        logoStyle={style.id}
-                        logoColor={color.id}
-                        data-for-color={color.id}
-                        hidden={j !== 0}
-                      />
-                    ))}
-                    {style.name}
-                  </label>
-                ))
-              }
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend class="mb-2 text-sm font-medium">Color</legend>
-            <div class="flex flex-wrap gap-1.5">
-              {
-                colors.map((color, i) => (
-                  <label class={pickerPill}>
-                    <input
-                      type="radio"
-                      name="color"
-                      value={color.id}
-                      data-name={color.name}
-                      checked={i === 0}
-                      class="sr-only"
-                    />
-                    {styles.map((style, j) => (
-                      <LogoIcon
-                        logoStyle={style.id}
-                        logoColor={color.id}
-                        data-for-style={style.id}
-                        hidden={j !== 0}
-                      />
-                    ))}
-                    {color.name}
-                  </label>
-                ))
-              }
-            </div>
-          </fieldset>
-        </form>
+          <p
+            id="logo-picker-name"
+            aria-live="polite"
+            class="font-title text-base leading-none tracking-wide text-slate-900 uppercase sm:rounded-md sm:bg-white/90 sm:px-2.5 sm:py-2 sm:shadow-md"
+          >
+            {styles[0].name}
+            {colors[0].name.toLowerCase()}
+          </p>
+          <div id="logo-picker-downloads" class="flex gap-2">
+            {
+              ['svg', 'png'].map((ext, i) => (
+                <a
+                  href={`${logoFile(pickerDefault)}.${ext}`}
+                  data-ext={ext}
+                  download
+                  class:list={[
+                    pickerDownload,
+                    i === 0
+                      ? 'bg-orange-600 text-white hover:bg-orange-700'
+                      : 'bg-white text-slate-800 ring-1 ring-slate-200 hover:bg-slate-50',
+                  ]}
+                >
+                  <Icon
+                    name="tabler:download"
+                    class="size-4"
+                    aria-hidden="true"
+                  />
+                  {ext.toUpperCase()}
+                  <span class="sr-only">, logo seleccionat</span>
+                </a>
+              ))
+            }
+          </div>
+        </div>
       </div>
-      <footer id="logo-picker-downloads" class={downloadBar}>
-        {
-          ['svg', 'png'].map((ext) => (
-            <a
-              href={`${logoFile(pickerDefault)}.${ext}`}
-              data-ext={ext}
-              download
-              class={downloadBarButton}
-            >
-              <Icon
-                name="tabler:download"
-                class="size-3.5 sm:size-4"
-                aria-hidden="true"
-              />
-              {ext.toUpperCase()}
-              <span class="sr-only">, logo seleccionat</span>
-            </a>
-          ))
-        }
-      </footer>
-    </article>
+    </div>
 
     <h2 class={sectionTitle}>Tipografia</h2>
     <article class={card}>
@@ -303,6 +327,7 @@ const pickerPill =
 <script>
   const picker = document.querySelector<HTMLFormElement>('#logo-picker')!
   const preview = document.querySelector<HTMLElement>('#logo-picker-preview')!
+  const nameLabel = document.querySelector<HTMLElement>('#logo-picker-name')!
   const downloads = document.querySelectorAll<HTMLAnchorElement>(
     '#logo-picker-downloads a[data-ext]',
   )
@@ -333,11 +358,8 @@ const pickerPill =
     const light = lightLogos.includes(id)
 
     downloads.forEach((a) => (a.href = `${file}.${a.dataset.ext}`))
-    // Each pill's icon previews the logo you'd get by picking it: style
-    // pills follow the checked color, color pills follow the checked style.
-    picker.querySelectorAll<HTMLElement>('[data-for-color]').forEach((icon) => {
-      icon.hidden = icon.dataset.forColor !== color.value
-    })
+    // Each color's icon previews the logo you'd get by picking it, in the
+    // checked style. The style icons stay the same.
     picker.querySelectorAll<HTMLElement>('[data-for-style]').forEach((icon) => {
       icon.hidden = icon.dataset.forStyle !== style.value
     })
@@ -351,6 +373,7 @@ const pickerPill =
     await back.decode().catch(() => {})
     if (request !== latest) return
 
+    nameLabel.textContent = `${style.dataset.name} ${color.dataset.name!.toLowerCase()}`
     back.alt = `Logo de Barrakudes de Begur, ${name}`
     back.ariaHidden = null
     back.style.zIndex = '1'

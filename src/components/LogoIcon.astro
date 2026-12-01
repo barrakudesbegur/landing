@@ -1,9 +1,11 @@
 ---
-// Tiny stand-in for a logo file (style × color), drawn with the logo's "oo"
-// eyes. Colors match the real files, e.g. "cercle negre" is a white circle
-// with a black drawing.
+// Sign for a logo color in a given style, always a circle in the file's
+// colors. Two-tone styles (cercle, amb fons) get the drawing as a ring inside,
+// e.g. "cercle negre" is a white circle with a black ring; single-color styles
+// (invertit, transparent) are a plain circle.
 import type { HTMLAttributes } from 'astro/types'
 
+// A span, not the svg itself, so the picker's script can toggle `hidden`.
 type Props = HTMLAttributes<'span'> & {
   logoStyle: 'cercle' | 'invertit' | 'transparent' | 'amb-fons'
   logoColor: 'taronja' | 'blanc' | 'negre'
@@ -12,73 +14,37 @@ type Props = HTMLAttributes<'span'> & {
 const { logoStyle, logoColor, class: className, ...attrs } = Astro.props
 
 const ORANGE = '#ff8200'
-// Single-color styles (invertit, transparent)
+const twoTone = logoStyle === 'cercle' || logoStyle === 'amb-fons'
+// Single-color styles
 const mono = { taronja: ORANGE, blanc: '#fff', negre: '#000' }[logoColor]
-// Two-tone styles (cercle, amb fons): [shape, drawing]
+// Two-tone styles: [shape, drawing]
 const [shape, ink] = {
   taronja: [ORANGE, '#fff'],
   blanc: ['#fff', ORANGE],
   negre: ['#fff', '#000'],
 }[logoColor]
 
-const circle = (cx: number, cy: number, r: number) =>
-  `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`
-// Two rings; with fill-rule evenodd each outer+inner pair fills only the band.
-const eyes = [9, 15].map((cx) => circle(cx, 11, 2.85) + circle(cx, 11, 1.15))
-const disc = circle(12, 12, 9.5)
+const circle = (r: number) =>
+  `M${24 - r} 24a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`
+// With fill-rule evenodd, the outer and inner circles fill only the band.
+const ring = circle(11.5) + circle(6.5)
 ---
 
 <span
-  class:list={[
-    'logo-icon block size-[22px] overflow-hidden rounded-[5px]',
-    className,
-  ]}
+  class:list={['block size-7 shrink-0', className]}
   aria-hidden="true"
   {...attrs}
 >
-  <svg viewBox="0 0 24 24" class="block size-full">
-    {
-      logoStyle === 'cercle' && (
-        <>
-          <path d={disc} fill={shape} />
-          <path d={eyes.join('')} fill={ink} fill-rule="evenodd" />
-        </>
-      )
-    }
-    {
-      logoStyle === 'invertit' && (
-        <path d={disc + eyes.join('')} fill={mono} fill-rule="evenodd" />
-      )
-    }
-    {
-      logoStyle === 'transparent' && (
-        <>
-          <path d={eyes.join('')} fill={mono} fill-rule="evenodd" />
-          <path
-            d="M5.2 6.5A8.5 8.5 0 0 0 4.5 17M18.8 6.5A8.5 8.5 0 0 1 19.5 17"
-            fill="none"
-            stroke={mono}
-            stroke-width="1.8"
-            stroke-linecap="round"
-          />
-        </>
-      )
-    }
-    {
-      logoStyle === 'amb-fons' && (
-        <>
-          <rect x="2.5" y="2.5" width="19" height="19" rx="1.5" fill={shape} />
-          <path d={eyes.join('')} fill={ink} fill-rule="evenodd" />
-        </>
-      )
-    }
+  <svg viewBox="0 0 48 48" class="block size-full">
+    {/* A faint outline keeps the white circles visible on white */}
+    <circle
+      cx="24"
+      cy="24"
+      r="22"
+      fill={twoTone ? shape : mono}
+      stroke="#0f172a"
+      stroke-opacity="0.15"
+      stroke-width="1.5"></circle>
+    {twoTone && <path d={ring} fill={ink} fill-rule="evenodd" />}
   </svg>
 </span>
-
-<style>
-  /* Mid-gray checkerboard: white, black and orange all stay visible on it */
-  .logo-icon {
-    background: repeating-conic-gradient(#94a3b8 0 25%, #64748b 0 50%) 0 0 / 8px
-      8px;
-  }
-</style>

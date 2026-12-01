@@ -1,0 +1,65 @@
+---
+// Sign for a logo style, always orange: a filled circle (cercle), the circle
+// with the drawing cut out (invertit), half filled and half see-through
+// (transparent), and a rounded square (amb fons).
+import type { HTMLAttributes } from 'astro/types'
+
+type Props = HTMLAttributes<'svg'> & {
+  logoStyle: 'cercle' | 'invertit' | 'transparent' | 'amb-fons'
+}
+
+const { logoStyle, class: className, ...attrs } = Astro.props
+
+const ORANGE = '#ff8200'
+const circle = (r: number) =>
+  `M${24 - r} 24a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`
+const disc = circle(22)
+// With fill-rule evenodd, the outer and inner circles fill only the band.
+const ring = circle(11.5) + circle(6.5)
+---
+
+<svg
+  viewBox="0 0 48 48"
+  class:list={['block size-7 shrink-0', className]}
+  aria-hidden="true"
+  {...attrs}
+>
+  {logoStyle === 'cercle' && <path d={disc} fill={ORANGE} />}
+  {
+    logoStyle === 'invertit' && (
+      <path d={disc + ring} fill={ORANGE} fill-rule="evenodd" />
+    )
+  }
+  {
+    logoStyle === 'transparent' && (
+      <>
+        <defs>
+          <pattern
+            id="logo-style-checker"
+            width="12"
+            height="12"
+            patternUnits="userSpaceOnUse"
+          >
+            <rect width="12" height="12" fill="#fff" />
+            <path d="M0 0h6v6H0zM6 6h6v6H6z" fill="#cbd5e1" />
+          </pattern>
+        </defs>
+        <path d="M24 2a22 22 0 0 1 0 44Z" fill="url(#logo-style-checker)" />
+        <path d="M24 2a22 22 0 0 0 0 44Z" fill={ORANGE} />
+        <circle
+          cx="24"
+          cy="24"
+          r="21.25"
+          fill="none"
+          stroke={ORANGE}
+          stroke-width="1.5"
+        />
+      </>
+    )
+  }
+  {
+    logoStyle === 'amb-fons' && (
+      <rect x="3" y="3" width="42" height="42" rx="10" fill={ORANGE} />
+    )
+  }
+</svg>
