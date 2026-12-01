@@ -1,0 +1,84 @@
+---
+// Tiny stand-in for a logo file (style × color), drawn with the logo's "oo"
+// eyes. Colors match the real files, e.g. "cercle negre" is a white circle
+// with a black drawing.
+import type { HTMLAttributes } from 'astro/types'
+
+type Props = HTMLAttributes<'span'> & {
+  logoStyle: 'cercle' | 'invertit' | 'transparent' | 'amb-fons'
+  logoColor: 'taronja' | 'blanc' | 'negre'
+}
+
+const { logoStyle, logoColor, class: className, ...attrs } = Astro.props
+
+const ORANGE = '#ff8200'
+// Single-color styles (invertit, transparent)
+const mono = { taronja: ORANGE, blanc: '#fff', negre: '#000' }[logoColor]
+// Two-tone styles (cercle, amb fons): [shape, drawing]
+const [shape, ink] = {
+  taronja: [ORANGE, '#fff'],
+  blanc: ['#fff', ORANGE],
+  negre: ['#fff', '#000'],
+}[logoColor]
+
+const circle = (cx: number, cy: number, r: number) =>
+  `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`
+// Two rings; with fill-rule evenodd each outer+inner pair fills only the band.
+const eyes = [9, 15].map((cx) => circle(cx, 11, 2.85) + circle(cx, 11, 1.15))
+const disc = circle(12, 12, 9.5)
+---
+
+<span
+  class:list={[
+    'logo-icon block size-[22px] overflow-hidden rounded-[5px]',
+    className,
+  ]}
+  aria-hidden="true"
+  {...attrs}
+>
+  <svg viewBox="0 0 24 24" class="block size-full">
+    {
+      logoStyle === 'cercle' && (
+        <>
+          <path d={disc} fill={shape} />
+          <path d={eyes.join('')} fill={ink} fill-rule="evenodd" />
+        </>
+      )
+    }
+    {
+      logoStyle === 'invertit' && (
+        <path d={disc + eyes.join('')} fill={mono} fill-rule="evenodd" />
+      )
+    }
+    {
+      logoStyle === 'transparent' && (
+        <>
+          <path d={eyes.join('')} fill={mono} fill-rule="evenodd" />
+          <path
+            d="M5.2 6.5A8.5 8.5 0 0 0 4.5 17M18.8 6.5A8.5 8.5 0 0 1 19.5 17"
+            fill="none"
+            stroke={mono}
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+        </>
+      )
+    }
+    {
+      logoStyle === 'amb-fons' && (
+        <>
+          <rect x="2.5" y="2.5" width="19" height="19" rx="1.5" fill={shape} />
+          <path d={eyes.join('')} fill={ink} fill-rule="evenodd" />
+        </>
+      )
+    }
+  </svg>
+</span>
+
+<style>
+  /* Mid-gray checkerboard: white, black and orange all stay visible on it */
+  .logo-icon {
+    background: repeating-conic-gradient(#94a3b8 0 25%, #64748b 0 50%) 0 0 / 8px
+      8px;
+  }
+</style>

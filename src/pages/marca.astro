@@ -1,0 +1,383 @@
+---
+import { Icon } from 'astro-icon/components'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import LogoIcon from '../components/LogoIcon.astro'
+import { SITE_TITLE } from '../consts'
+import { BRAND_KIT_URL, buildBrandKit } from '../lib/brand-kit'
+
+// Files live in /public/marca as barrakudes-begur-logo-<style>-<color>.{svg,png}.
+const logoFile = (id: string) => `/marca/barrakudes-begur-logo-${id}`
+
+const mainLogos = [
+  { id: 'cercle-taronja', name: 'Cercle taronja', recommended: true },
+  { id: 'amb-fons-taronja', name: 'Amb fons taronja' },
+  { id: 'transparent-taronja', name: 'Transparent taronja' },
+]
+
+// Every style comes in every color; the picker builds the file name.
+const styles = [
+  { id: 'cercle', name: 'Cercle' },
+  { id: 'invertit', name: 'Invertit' },
+  { id: 'transparent', name: 'Transparent' },
+  { id: 'amb-fons', name: 'Amb fons' },
+] as const
+const colors = [
+  { id: 'taronja', name: 'Taronja' },
+  { id: 'blanc', name: 'Blanc' },
+  { id: 'negre', name: 'Negre' },
+] as const
+// Logos whose outer shape is white, shown on a dark grid to stay visible.
+const lightLogos = [
+  'cercle-blanc',
+  'cercle-negre',
+  'invertit-blanc',
+  'transparent-blanc',
+  'amb-fons-blanc',
+  'amb-fons-negre',
+]
+const pickerDefault = `${styles[0].id}-${colors[0].id}`
+
+const kitSize = (buildBrandKit().byteLength / 1e6).toLocaleString('ca', {
+  maximumFractionDigits: 1,
+})
+
+const sectionTitle =
+  'font-title mt-14 mb-4 text-3xl leading-none tracking-wide text-orange-500 uppercase'
+const card = 'overflow-hidden rounded-lg bg-white ring-1 ring-slate-200'
+const pillButton =
+  'inline-flex items-center gap-1 rounded-full bg-orange-100 px-2.5 py-1.5 text-xs font-medium text-orange-800 hover:bg-orange-200 focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:outline-none'
+const downloadBar =
+  'grid grid-cols-2 divide-x divide-slate-200 border-t border-slate-200'
+const downloadBarButton =
+  'flex items-center justify-center gap-1 py-2.5 text-xs font-medium text-slate-700 transition hover:bg-orange-50 hover:text-orange-700 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-orange-500 sm:gap-1.5 sm:text-sm motion-reduce:transition-none'
+const pickerPill =
+  'inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white py-1 pr-3 pl-1 text-sm text-slate-700 ring-1 ring-slate-200 transition hover:bg-slate-50 has-checked:bg-orange-100 has-checked:text-orange-900 has-checked:ring-2 has-checked:ring-orange-500 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-orange-500 motion-reduce:transition-none'
+---
+
+<BaseLayout
+  title={`Logo i marca | ${SITE_TITLE}`}
+  description="Descarrega el logo de Barrakudes de Begur en SVG i PNG, i la nostra tipografia, Londrina Solid."
+  image={new URL('ogimage.png', Astro.site).toString()}
+>
+  <main class="mx-auto max-w-4xl px-4 py-12">
+    <h1
+      class="font-title mb-6 text-center text-5xl leading-none tracking-wide text-orange-500 uppercase"
+    >
+      Logo i marca
+    </h1>
+    <p class="mx-auto max-w-xl text-center text-base text-pretty">
+      Els logos de Barrakudes de Begur per a cartells, xarxes i col·laboracions,
+      en SVG i PNG. El quadriculat indica fons transparent.
+    </p>
+
+    <div class="mt-8 flex flex-col items-center gap-2">
+      <a
+        href={BRAND_KIT_URL}
+        download
+        class="font-title inline-flex items-center gap-2 rounded-full bg-orange-600 px-7 py-3 text-2xl tracking-wide text-white uppercase shadow-md transition hover:bg-orange-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 motion-reduce:transition-none"
+      >
+        <Icon name="tabler:download" class="size-7" aria-hidden="true" />
+        Descarregar-ho tot
+      </a>
+      <p class="text-center text-sm text-slate-600">
+        ZIP de {kitSize} MB amb tots els logos en SVG i PNG i la tipografia
+      </p>
+    </div>
+
+    <h2 class={sectionTitle}>Logos</h2>
+    <div class="grid grid-cols-3 gap-2 pt-2 sm:gap-4">
+      {
+        mainLogos.map((logo, index) => (
+          <article
+            class:list={[
+              'relative rounded-lg bg-white',
+              logo.recommended
+                ? 'ring-2 ring-orange-700'
+                : 'ring-1 ring-slate-200',
+            ]}
+          >
+            {logo.recommended && (
+              <p class="absolute -top-2.5 left-1/2 z-1 flex -translate-x-1/2 items-center gap-1 rounded-full bg-orange-700 px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap text-white shadow-sm sm:text-xs">
+                <Icon
+                  name="tabler:star-filled"
+                  class="size-3"
+                  aria-hidden="true"
+                />
+                Recomanat
+              </p>
+            )}
+            <img
+              src={`${logoFile(logo.id)}.svg`}
+              alt={`Logo de Barrakudes de Begur, ${logo.name.toLowerCase()}`}
+              width="1024"
+              height="1024"
+              fetchpriority={index === 0 ? 'high' : undefined}
+              class="checker block aspect-square w-full rounded-t-lg object-contain p-3 sm:p-6"
+            />
+            <footer class={downloadBar}>
+              {['svg', 'png'].map((ext, i) => (
+                <a
+                  href={`${logoFile(logo.id)}.${ext}`}
+                  download
+                  class:list={[
+                    downloadBarButton,
+                    i === 0 ? 'rounded-bl-lg' : 'rounded-br-lg',
+                  ]}
+                >
+                  <Icon
+                    name="tabler:download"
+                    class="size-3.5 sm:size-4"
+                    aria-hidden="true"
+                  />
+                  {ext.toUpperCase()}
+                  <span class="sr-only">, logo {logo.name.toLowerCase()}</span>
+                </a>
+              ))}
+            </footer>
+          </article>
+        ))
+      }
+    </div>
+
+    <h2 class={sectionTitle}>Altres versions</h2>
+    <article class={card}>
+      <div class="sm:flex">
+        <div
+          id="logo-picker-preview"
+          class="relative aspect-4/3 w-full shrink-0 sm:aspect-square sm:w-72"
+        >
+          <img
+            src={`${logoFile(pickerDefault)}.svg`}
+            alt={`Logo de Barrakudes de Begur, ${styles[0].name.toLowerCase()} ${colors[0].name.toLowerCase()}`}
+            width="1024"
+            height="1024"
+            loading="lazy"
+            class="checker absolute inset-0 size-full object-contain p-6"
+          />
+        </div>
+        <form
+          id="logo-picker"
+          data-light={JSON.stringify(lightLogos)}
+          class="flex flex-col gap-5 p-4 sm:p-6"
+        >
+          <fieldset>
+            <legend class="mb-2 text-sm font-medium">Estil</legend>
+            <div class="flex flex-wrap gap-1.5">
+              {
+                styles.map((style, i) => (
+                  <label class={pickerPill}>
+                    <input
+                      type="radio"
+                      name="style"
+                      value={style.id}
+                      data-name={style.name}
+                      checked={i === 0}
+                      class="sr-only"
+                    />
+                    {colors.map((color, j) => (
+                      <LogoIcon
+                        logoStyle={style.id}
+                        logoColor={color.id}
+                        data-for-color={color.id}
+                        hidden={j !== 0}
+                      />
+                    ))}
+                    {style.name}
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend class="mb-2 text-sm font-medium">Color</legend>
+            <div class="flex flex-wrap gap-1.5">
+              {
+                colors.map((color, i) => (
+                  <label class={pickerPill}>
+                    <input
+                      type="radio"
+                      name="color"
+                      value={color.id}
+                      data-name={color.name}
+                      checked={i === 0}
+                      class="sr-only"
+                    />
+                    {styles.map((style, j) => (
+                      <LogoIcon
+                        logoStyle={style.id}
+                        logoColor={color.id}
+                        data-for-style={style.id}
+                        hidden={j !== 0}
+                      />
+                    ))}
+                    {color.name}
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
+        </form>
+      </div>
+      <footer id="logo-picker-downloads" class={downloadBar}>
+        {
+          ['svg', 'png'].map((ext) => (
+            <a
+              href={`${logoFile(pickerDefault)}.${ext}`}
+              data-ext={ext}
+              download
+              class={downloadBarButton}
+            >
+              <Icon
+                name="tabler:download"
+                class="size-3.5 sm:size-4"
+                aria-hidden="true"
+              />
+              {ext.toUpperCase()}
+              <span class="sr-only">, logo seleccionat</span>
+            </a>
+          ))
+        }
+      </footer>
+    </article>
+
+    <h2 class={sectionTitle}>Tipografia</h2>
+    <article class={card}>
+      <div class="border-b border-slate-200 p-6 sm:p-8">
+        <p class="font-title text-6xl leading-none sm:text-7xl">
+          Londrina Solid
+        </p>
+        <p class="font-title mt-4 text-2xl leading-snug break-words">
+          ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />
+          abcdefghijklmnopqrstuvwxyz<br />
+          0123456789 àèéíòóúç·l
+        </p>
+      </div>
+      <footer class="flex flex-wrap items-center justify-between gap-3 p-3">
+        <p class="text-sm text-slate-600">
+          Per a títols i cartells. Per al text fem servir <a
+            href="https://fonts.google.com/specimen/Inter"
+            class="underline hover:text-slate-900">Inter</a
+          >.
+        </p>
+        <div class="flex gap-2">
+          <a href="/marca/londrina-solid.zip" download class={pillButton}>
+            <Icon name="tabler:download" class="size-3.5" aria-hidden="true" />
+            ZIP<span class="sr-only">, tipografia Londrina Solid</span>
+          </a>
+          <a
+            href="https://fonts.google.com/specimen/Londrina+Solid"
+            class={pillButton}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Google Fonts
+            <Icon
+              name="tabler:external-link"
+              class="size-3.5"
+              aria-hidden="true"
+            />
+          </a>
+        </div>
+      </footer>
+    </article>
+
+    <h2 class={sectionTitle}>Color</h2>
+    <article class:list={[card, 'flex items-center gap-4 p-3']}>
+      <div class="size-16 shrink-0 rounded-md bg-[#ff8200]"></div>
+      <div>
+        <h3 class="font-medium">Taronja</h3>
+        <p class="font-mono text-sm text-slate-600 select-all">#FF8200</p>
+        <p class="font-mono text-sm text-slate-600">RGB 255 130 0</p>
+      </div>
+    </article>
+
+    <p class="mt-12 text-center text-sm text-slate-600">
+      Necessites un altre format? Escriu-nos a <a
+        href="mailto:hola@barrakudesbegur.org"
+        class="underline hover:text-slate-900">hola@barrakudesbegur.org</a
+      >.
+    </p>
+  </main>
+</BaseLayout>
+
+<script>
+  const picker = document.querySelector<HTMLFormElement>('#logo-picker')!
+  const preview = document.querySelector<HTMLElement>('#logo-picker-preview')!
+  const downloads = document.querySelectorAll<HTMLAnchorElement>(
+    '#logo-picker-downloads a[data-ext]',
+  )
+  const lightLogos: string[] = JSON.parse(picker.dataset.light!)
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
+
+  // Two stacked layers: the next logo loads in the hidden one, then fades in
+  // on top of the current one.
+  let front = preview.querySelector('img')!
+  let back = front.cloneNode() as HTMLImageElement
+  back.removeAttribute('src')
+  back.loading = 'eager'
+  back.alt = ''
+  back.ariaHidden = 'true'
+  preview.prepend(back)
+  let latest = 0
+
+  picker.addEventListener('change', async () => {
+    const style = picker.querySelector<HTMLInputElement>(
+      '[name=style]:checked',
+    )!
+    const color = picker.querySelector<HTMLInputElement>(
+      '[name=color]:checked',
+    )!
+    const id = `${style.value}-${color.value}`
+    const file = `/marca/barrakudes-begur-logo-${id}`
+    const name = `${style.dataset.name} ${color.dataset.name}`.toLowerCase()
+    const light = lightLogos.includes(id)
+
+    downloads.forEach((a) => (a.href = `${file}.${a.dataset.ext}`))
+    // Each pill's icon previews the logo you'd get by picking it: style
+    // pills follow the checked color, color pills follow the checked style.
+    picker.querySelectorAll<HTMLElement>('[data-for-color]').forEach((icon) => {
+      icon.hidden = icon.dataset.forColor !== color.value
+    })
+    picker.querySelectorAll<HTMLElement>('[data-for-style]').forEach((icon) => {
+      icon.hidden = icon.dataset.forStyle !== style.value
+    })
+
+    // Settle any running fade so the hidden layer is fully covered
+    preview.getAnimations({ subtree: true }).forEach((a) => a.finish())
+    const request = ++latest
+    back.src = `${file}.svg`
+    back.classList.toggle('checker', !light)
+    back.classList.toggle('checker-dark', light)
+    await back.decode().catch(() => {})
+    if (request !== latest) return
+
+    back.alt = `Logo de Barrakudes de Begur, ${name}`
+    back.ariaHidden = null
+    back.style.zIndex = '1'
+    front.alt = ''
+    front.ariaHidden = 'true'
+    front.style.zIndex = '0'
+    back.animate(
+      { opacity: [0, 1] },
+      { duration: reduceMotion.matches ? 0 : 250, easing: 'ease-out' },
+    )
+    ;[front, back] = [back, front]
+  })
+</script>
+
+<style>
+  /* Checkerboard behind logos, so transparent areas are visible */
+  .checker,
+  .checker-dark {
+    background: repeating-conic-gradient(var(--a) 0 25%, var(--b) 0 50%) 0 0 /
+      16px 16px;
+  }
+  .checker {
+    --a: #e2e8f0;
+    --b: #fff;
+  }
+  .checker-dark {
+    --a: #334155;
+    --b: #1e293b;
+  }
+</style>
