@@ -1,7 +1,7 @@
 // Place any global data in this file.
 // You can import this data from anywhere in your site by using the `import` keyword.
 
-export const SITE_TITLE = 'Barrakudes de Begur'
+export const SITE_TITLE = 'Barrakudes Begur'
 
 // ── Feature toggle ──────────────────────────────────────────────────────────
 // The sardanes course is not final yet. While `false`, the course event, the

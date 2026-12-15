@@ -64,7 +64,7 @@ const pickerDownload =
 
 <BaseLayout
   title={`Logo i marca | ${SITE_TITLE}`}
-  description="Descarrega el logo de Barrakudes de Begur en SVG i PNG, i la nostra tipografia, Londrina Solid."
+  description="Descarrega el logo de Barrakudes Begur en SVG i PNG, i la nostra tipografia, Londrina Solid."
   image={new URL('ogimage.png', Astro.site).toString()}
 >
   <main class="mx-auto max-w-4xl px-4 py-12">
@@ -74,8 +74,8 @@ const pickerDownload =
       Logo i marca
     </h1>
     <p class="mx-auto max-w-xl text-center text-base text-pretty">
-      Els logos de Barrakudes de Begur per a cartells, xarxes i col·laboracions,
-      en SVG i PNG. El quadriculat indica fons transparent.
+      Els logos de Barrakudes Begur per a cartells, xarxes i col·laboracions, en
+      SVG i PNG. El quadriculat indica fons transparent.
     </p>
 
     <div class="mt-8 flex flex-col items-center gap-2">
@@ -116,7 +116,7 @@ const pickerDownload =
             )}
             <img
               src={`${logoFile(logo.id)}.svg`}
-              alt={`Logo de Barrakudes de Begur, ${logo.name.toLowerCase()}`}
+              alt={`Logo de Barrakudes Begur, ${logo.name.toLowerCase()}`}
               width="1024"
               height="1024"
               fetchpriority={index === 0 ? 'high' : undefined}
@@ -217,7 +217,7 @@ const pickerDownload =
         >
           <img
             src={`${logoFile(pickerDefault)}.svg`}
-            alt={`Logo de Barrakudes de Begur, ${styles[0].name.toLowerCase()} ${colors[0].name.toLowerCase()}`}
+            alt={`Logo de Barrakudes Begur, ${styles[0].name.toLowerCase()} ${colors[0].name.toLowerCase()}`}
             width="1024"
             height="1024"
             loading="lazy"
@@ -374,7 +374,7 @@ const pickerDownload =
     if (request !== latest) return
 
     nameLabel.textContent = `${style.dataset.name} ${color.dataset.name!.toLowerCase()}`
-    back.alt = `Logo de Barrakudes de Begur, ${name}`
+    back.alt = `Logo de Barrakudes Begur, ${name}`
     back.ariaHidden = null
     back.style.zIndex = '1'
     front.alt = ''

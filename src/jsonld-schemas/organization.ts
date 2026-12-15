@@ -3,10 +3,13 @@ import type { Graph, Organization, WithContext } from 'schema-dts'
 export const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: 'Barrakudes de Begur',
+  name: 'Barrakudes Begur',
+  alternateName: 'Barrakudes de Begur',
   legalName: 'Associació Juvenil Barrakudes',
   url: 'https://barrakudesbegur.org',
-  logo: 'https://barrakudesbegur.org/logo-barrakudes-begur.png',
+  // /logo-barrakudes-begur.png is the old address of this same image; keep it
+  // working, since other sites may have saved it.
+  logo: 'https://barrakudesbegur.org/marca/barrakudes-begur-logo-amb-fons-taronja.png',
   foundingDate: '2022',
   address: {
     '@type': 'PostalAddress',
