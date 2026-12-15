@@ -13,7 +13,7 @@ export const organizationSchema = {
   foundingDate: '2022',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Carrer Carles de Vilademany, 6',
+    streetAddress: 'Carrer Carles de Vilademany i Cruïlles, 6, Local Municipal',
     addressLocality: 'Begur',
     addressRegion: 'Girona',
     postalCode: '17255',
